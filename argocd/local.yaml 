@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: car-dealership
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/USERNAME/REPO.git
+    targetRevision: main
+    path: helm/car-dealership
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: car
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

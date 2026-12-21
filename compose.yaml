@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: car
+      POSTGRES_PASSWORD: localdev   # local testing only
+      POSTGRES_DB: car_dealership
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "car", "-d", "car_dealership"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file: app/.env
+    environment:
+      DB_URL: postgresql+asyncpg://car:localdev@db:5432/car_dealership
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
