@@ -34,4 +34,4 @@ app.include_router(vechile_router)
 
 @app.get("/")
 async def health():
-    return {"health" : "Good" , "message": "API is Alive","deployed": "Not now"}
+        return {"health" : "Good" , "message": "Deployed by ArgoCD"}
