@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/USERNAME/REPO.git
+    repoURL: https://github.com/sirrahahjanr-del/car_dealership.git
     targetRevision: main
     path: helm/car-dealership
   destination:
