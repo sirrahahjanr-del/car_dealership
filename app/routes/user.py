@@ -36,4 +36,4 @@ async def delete_me(db = Depends(get_db),id = Depends(get_current_user)):
     await user.deleted(db,user_data)
     key = str(id)
     user_cache.pop(key,None)
-    return {"message": "User Deleted Successfully"}
+    return {"message": "User has been Deleted Successfully"}
